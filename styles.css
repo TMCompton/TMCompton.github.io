@@ -367,9 +367,16 @@ h3 {
   color: var(--teal-dark);
 }
 
-.assessment-content {
-  max-width: 785px;
+.self-assessment-section > .section-heading {
+  max-width: 850px;
+  margin-right: auto;
   margin-left: auto;
+}
+
+.assessment-content {
+  width: min(850px, 100%);
+  max-width: 850px;
+  margin: 0 auto;
   color: #536178;
   font-size: 0.97rem;
 }
