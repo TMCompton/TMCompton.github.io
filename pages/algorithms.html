@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CS 499 Milestone Three narrative on the Travlr Getaways algorithms and data structures enhancement.">
+  <title>Algorithms and Data Structures | Travis Compton</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="narrative.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Travis Compton portfolio home">
+        <span class="brand-mark" aria-hidden="true">TC</span>
+        <span>Travis Compton<span class="brand-subtitle">CS 499 Capstone</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="menu-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="../index.html#enhancements">All Enhancements</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section narrative-page" aria-labelledby="narrative-title">
+      <header class="narrative-header">
+        <p class="eyebrow"><span class="section-number">CS 499 · MILESTONE THREE</span> Algorithms and Data Structures</p>
+        <h1 id="narrative-title">CS 499 Milestone Three Narrative: Algorithms and Data Structures Enhancement</h1>
+        <div class="narrative-actions">
+          <a class="button button-light" href="../documents/milestone-3-narrative.pdf" download>Download Milestone Three Narrative PDF <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://github.com/TMCompton/CS499-Travlr-Enhancement" target="_blank" rel="noopener noreferrer">Enhanced source code <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="narrative-facts">
+          <section class="narrative-fact" aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills Demonstrated</h2>
+            <ul>
+              <li>Server-side search, filtering, and sorting</li>
+              <li>Pagination</li>
+              <li>Weighted recommendation system</li>
+              <li>Complexity analysis</li>
+              <li>Data normalization and trade-off evaluation</li>
+            </ul>
+          </section>
+          <section class="narrative-fact" aria-labelledby="outcomes-title">
+            <h2 id="outcomes-title">Relevant CS 499 Program Outcomes</h2>
+            <ul>
+              <li>Design and Evaluate Computing Solutions</li>
+              <li>Professional Communication</li>
+              <li>Innovative Computing Techniques and Tools</li>
+              <li>Security Mindset</li>
+            </ul>
+          </section>
+        </div>
+      </header>
+
+      <article class="narrative-content" aria-label="Complete enhancement narrative">
+        <h2>Artifact Description</h2>
+        <p>The artifact I selected for this enhancement is Travlr Getaways, a full-stack travel booking and trip management application originally developed in CS-465 Full Stack Development I. The application allows users to browse available travel packages while providing administrators with the ability to add, edit, and manage trip information through an Angular-based administrative interface. The project uses Node.js, Express, MongoDB, Mongoose, Handlebars, and Angular to support both public-facing and administrative functionality.</p>
+        <p>For Milestone Two, I focused on improving the application's security and overall software design. Those enhancements included authentication, authorization, route protection, validation middleware, and improved error handling. For Milestone Three, I shifted my focus to algorithms and data structures by improving how travel packages are searched, filtered, organized, and recommended to users.</p>
+        <p>The completed enhancement introduces server-side search, filtering, sorting, pagination, and a weighted recommendation system that ranks trips based on user preferences. These additions transform the application from a simple catalog that displays every available trip into a more dynamic system that helps users find trips that best match their interests and requirements.</p>
+
+        <h2>Justification for Inclusion in the ePortfolio</h2>
+        <p>I selected Travlr Getaways for my ePortfolio because it provides a practical environment for demonstrating how algorithmic concepts can be applied to solve real-world problems. Travel booking applications naturally require users to search through information, compare options, and identify choices that best fit their preferences. This made the project a strong candidate for implementing search and ranking functionality.</p>
+        <p>The original application returned all available trip records without providing users with meaningful ways to narrow down or organize the results. While this approach worked for a small number of trips, it did not provide the type of experience users would expect from a modern travel application. To address this limitation, I implemented server-side search capabilities that allow users to search by keywords, filter by price and rating, sort results using multiple criteria, and navigate through paginated result sets.</p>
+        <p>I also implemented a weighted recommendation system that calculates a relevance score for each trip. Rather than displaying results in an arbitrary order, the application can now rank trips based on how closely they match the user's search criteria. This enhancement improves the overall user experience while demonstrating the practical application of algorithmic design.</p>
+        <p>I included this artifact because it demonstrates several important computer science concepts, including searching, filtering, sorting, ranking, data normalization, complexity analysis, and trade-off evaluation. It also shows how new functionality can be added to an existing application while preserving compatibility with previously implemented features.</p>
+
+        <h2>Enhancement Overview</h2>
+        <p>The first part of the enhancement focused on implementing server-side search and filtering functionality. Users can now search for trips using keywords that are matched against trip names, trip codes, resorts, descriptions, and duration information. Additional filters allow users to specify a maximum price and minimum rating. Results can then be sorted by name, price, or rating before being returned.</p>
+        <p>I also implemented pagination to improve usability and provide a more scalable method for handling larger result sets. Instead of returning every matching trip, the application now returns only the subset of records requested by the user.</p>
+        <p>The second phase of the enhancement focused on recommendations. To support this feature, I created a weighted recommendation algorithm that evaluates trips using several factors and generates a relevance score for each result.</p>
+        <p>The recommendation system considers four primary criteria:</p>
+        <ul>
+          <li>Keyword relevance</li>
+          <li>Price relevance</li>
+          <li>Rating relevance</li>
+          <li>Duration relevance</li>
+        </ul>
+        <p>Keyword relevance has the largest influence on the final score because it most closely reflects the user's search intent. Price, rating, and duration are then used to further refine the rankings and promote trips that better match user preferences.</p>
+        <p>The final relevance score is stored with the search results and can be used for sorting. This allows users to quickly identify trips that best fit their needs without manually reviewing every available option.</p>
+
+        <h2>Complexity Analysis</h2>
+        <p>A major part of this enhancement involved evaluating the performance characteristics of the algorithms that were implemented. The search process begins by filtering candidate trips according to keyword matches and user-defined criteria. Because each trip must be evaluated against the search terms, this process operates with approximately O(n × t) complexity, where n represents the number of trips and t represents the number of search terms.</p>
+        <p>After filtering, recommendation scores are calculated for each remaining candidate. These scores are generated once and stored before sorting occurs. This prevents unnecessary recalculation and improves efficiency.</p>
+        <p>Sorting trips by recommendation score, price, rating, or name requires O(n log n) time, while pagination requires O(k) time, where k is the page size. The overall complexity of the search and recommendation process is approximately O(n × t + n log n), with O(n) space required to store candidate results and recommendation data.</p>
+        <p>For the size of the trip catalog used in this project, this approach provides a good balance between performance, maintainability, and simplicity. More advanced solutions such as database indexing, inverted search indexes, or dedicated search engines could improve performance for significantly larger datasets, but they would also introduce additional complexity and maintenance requirements.</p>
+
+        <h2>Course Outcome Coverage</h2>
+        <h3>Design and Evaluate Computing Solutions</h3>
+        <p>This enhancement most directly supports the Computer Science program outcome focused on designing and evaluating computing solutions through the use of algorithmic principles and data structures.</p>
+        <p>Throughout development, I made decisions that required balancing performance, maintainability, scalability, and usability. Rather than implementing a highly complex search engine or machine-learning recommendation system, I chose a weighted ranking model that is easy to understand, explain, test, and maintain. The recommendation engine combines multiple independent factors into a single score, allowing users to receive useful results while keeping the implementation practical.</p>
+        <p>The enhancement also demonstrates the use of data normalization, filtering workflows, sorting strategies, complexity analysis, and trade-off evaluation. By documenting these decisions and analyzing their performance characteristics, I was able to demonstrate how algorithmic principles can be applied to solve practical software development problems.</p>
+        <h3>Professional Communication</h3>
+        <p>This enhancement also contributes to the program outcome focused on professional communication. The implementation required updates to project documentation, API documentation, testing documentation, complexity analysis, and the capstone narrative itself.</p>
+        <p>The README now explains the search functionality, recommendation algorithm, API behavior, complexity analysis, testing process, and design trade-offs. These additions improve both the maintainability of the application and the quality of its technical documentation.</p>
+        <h3>Innovative Computing Techniques and Tools</h3>
+        <p>This enhancement demonstrates how modern development tools and computing techniques can be used to improve an existing application. Rather than simply displaying information, the system now evaluates and ranks data in a way that provides additional value to users.</p>
+        <p>The recommendation engine serves as a practical example of algorithmic problem solving in a real-world context. By combining searching, filtering, sorting, and ranking functionality, the application now provides a more useful and interactive experience.</p>
+        <h3>Security Mindset</h3>
+        <p>Although the primary focus of this milestone was algorithms and data structures, security remained an important consideration throughout development. Search parameters are validated before being processed, numerical limits are enforced, invalid sort options are rejected, and all search functionality is handled on the server.</p>
+        <p>This approach ensures that the server remains the authoritative source for filtering and ranking behavior rather than relying entirely on client-side controls.</p>
+
+        <h2>Updates to My Outcome-Coverage Plan</h2>
+        <p>My original plan for this milestone was to improve the artifact through searching, filtering, sorting, and recommendation functionality. The completed enhancement closely follows that plan while expanding several areas beyond my original expectations.</p>
+        <p>One important addition was the introduction of normalized numeric fields for pricing, ratings, and duration information. During development, I realized that relying on string values for calculations made searching and ranking unnecessarily complicated. Adding numeric representations allowed the algorithms to operate more efficiently while maintaining compatibility with existing trip data.</p>
+        <p>Another improvement involved extending the enhancements to both the public Handlebars interface and the Angular administrative interface. This ensures that all users benefit from the same search and recommendation functionality regardless of how they access the system.</p>
+        <p>Overall, the completed enhancement achieved the goals I originally established while providing additional opportunities to demonstrate algorithmic design and problem-solving skills.</p>
+
+        <h2>Reflection on the Enhancement Process</h2>
+        <p>This enhancement taught me that effective algorithm design involves much more than simply selecting a sorting method or implementing search logic. A significant portion of the work involved understanding how data is stored, how users interact with that data, and how modifications can affect an existing application.</p>
+        <p>One of the first challenges I encountered involved legacy data. Several values, such as pricing and ratings, were stored in formats that worked well for display purposes but were not ideal for calculations. Rather than replacing these fields entirely and risking compatibility issues, I introduced normalized numeric fields while maintaining support for the original data. This experience reinforced the importance of backward compatibility when enhancing an established application.</p>
+        <p>Another challenge was building a recommendation system that produced meaningful results without becoming unnecessarily complicated. Travel preferences are subjective, so there is no single perfect ranking for every user. I had to determine how different factors should influence the final recommendation score and find a balance that produced useful results. Through testing and refinement, I developed a weighted scoring approach that is both practical and easy to understand.</p>
+        <p>Testing also played a major role in the development process. During implementation, I encountered situations where search behavior and sorting logic did not initially produce the expected results. Automated tests helped identify those issues and provided confidence that the recommendation engine was functioning correctly. The tests also validated filtering behavior, pagination, score calculations, and sorting accuracy.</p>
+        <p>One of the most valuable lessons I learned involved the relationship between algorithms, data structures, and performance. Before working on this enhancement, I often thought about algorithms primarily in the context of academic exercises. Through this project, I gained a better understanding of how algorithmic decisions directly affect the usability and performance of a real application. Even relatively small decisions, such as when calculations occur or how data is normalized, can have a meaningful impact on efficiency and maintainability.</p>
+        <p>Another important lesson came from optimizing the search pipeline. Initially, recommendation scores could be recalculated multiple times during sorting operations. By precomputing those scores before sorting, I was able to simplify the implementation and avoid unnecessary processing. This demonstrated how thoughtful design decisions can improve both performance and code quality.</p>
+        <p>Overall, this enhancement strengthened my understanding of algorithmic problem solving and showed me how core computer science concepts can be applied in a practical software development environment. The completed project provides a meaningful example of how searching, filtering, sorting, ranking, and complexity analysis can work together to improve both functionality and user experience.</p>
+
+        <h2>Validation Summary</h2>
+        <p>The completed enhancement was validated through automated testing, static analysis, and application verification. Testing included keyword searching, price and rating filtering, sorting behavior, pagination, recommendation score calculations, result ranking, duration matching, and validation of legacy data handling. Existing authentication and authorization tests were also executed to ensure that previous functionality continued to operate correctly.</p>
+        <p>Additional validation included successful Angular TypeScript compilation, backend syntax verification, and API compatibility testing. Together, these validation activities confirm that the enhanced artifact functions as intended while remaining compatible with the existing application architecture.</p>
+        <p>This milestone demonstrates substantial progress toward the Computer Science program outcome focused on designing and evaluating computing solutions using algorithmic principles. Through the implementation of search, filtering, sorting, pagination, and recommendation functionality, Travlr Getaways now provides a stronger example of technical problem solving, software design, and practical application of computer science concepts than the original artifact.</p>
+      </article>
+
+      <footer class="narrative-page-footer">
+        <a class="text-link" href="../index.html#enhancements">← Back to all enhancements</a>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TC</span>
+        <span>Travis Compton<span class="brand-subtitle">CS 499 Capstone ePortfolio</span></span>
+      </a>
+      <p>Southern New Hampshire University<br>Computer Science Capstone</p>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
